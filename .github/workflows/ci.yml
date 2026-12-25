@@ -90,34 +90,11 @@ jobs:
       - name: Build frontend
         run: pnpm build
 
-  launcher-build:
-    name: Rust Launcher Build & Test
+  desktop-build:
+    name: Desktop Shell Build & Test
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Check if launcher exists
-        id: check_launcher
-        shell: pwsh
-        run: |
-          if (Test-Path launcher/Cargo.toml) {
-            echo "exists=true" >> $env:GITHUB_OUTPUT
-          } else {
-            echo "exists=false" >> $env:GITHUB_OUTPUT
-          }
-
-      - name: Set up Rust
-        if: steps.check_launcher.outputs.exists == 'true'
-        uses: actions-rust-lang/setup-rust-toolchain@v1
-
-      - name: Build and test launcher
-        if: steps.check_launcher.outputs.exists == 'true'
-        shell: pwsh
-        run: |
-          cd launcher
-          cargo build --release
-          cargo test
-          cargo test --manifest-path ../desktop-runtime/Cargo.toml --locked
 
       - uses: pnpm/action-setup@v3
         with:
