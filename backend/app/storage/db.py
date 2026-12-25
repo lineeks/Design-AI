@@ -16,7 +16,7 @@ def get_default_data_dir() -> Path:
 
     if sys.platform == "win32":
         local_app_data = os.environ.get("LOCALAPPDATA", str(Path.home() / "AppData" / "Local"))
-        return Path(local_app_data) / "BerryAIStudio"
+        return Path(local_app_data) / "DesignAI"
 
     return Path.home() / ".berry-ai"
 
