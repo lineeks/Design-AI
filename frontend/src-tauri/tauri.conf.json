@@ -1,8 +1,8 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "Berry AI Studio",
+  "productName": "DesignAI",
   "version": "0.1.2",
-  "identifier": "com.berry.aistudio",
+  "identifier": "ai.lineeks.designai",
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:5173",
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "Berry AI Studio",
+        "title": "Design AI",
         "width": 1440,
         "height": 900,
         "minWidth": 1024,
