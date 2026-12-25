@@ -1,11 +1,7 @@
 import { useUiText } from '../../i18n/useUiText';
 import React from 'react';
 import {
-  Home,
   Palette,
-  Package,
-  Puzzle,
-  Image as ImageIcon,
   Settings,
   ChevronLeft,
   Menu,
@@ -21,10 +17,6 @@ interface NavItem {
 
 const mainNavItems: NavItem[] = [
   { id: 'canvas', label: 'Infinite Canvas', icon: Palette },
-  { id: 'models', label: 'Model Hub', icon: Package },
-  { id: 'launcher', label: 'Engines & Setup', icon: Home },
-  { id: 'comfyui', label: 'ComfyUI', icon: Puzzle, isEngine: true },
-  { id: 'webui', label: 'SD WebUI', icon: ImageIcon, isEngine: true },
 ];
 
 const bottomNavItems: NavItem[] = [
@@ -143,11 +135,7 @@ export const GlobalNavRail: React.FC<GlobalNavRailProps> = ({
 
         {/* Main Workspace Navigation */}
         <nav className="flex flex-col space-y-1">
-          {mainNavItems.filter((item) => !item.isEngine).map(renderNavItem)}
-          <details className="rounded border-t border-slate-800 pt-2">
-            <summary className="cursor-pointer px-1 py-2 text-xs text-slate-400" aria-label={ui("ui_advanced_native_engines")}>{isRailCollapsed ? ui("ui_more") : ui("ui_native_engines")}</summary>
-            {mainNavItems.filter((item) => item.isEngine).map(renderNavItem)}
-          </details>
+          {mainNavItems.map(renderNavItem)}
         </nav>
       </div>
 
