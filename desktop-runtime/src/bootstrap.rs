@@ -216,7 +216,7 @@ pub fn data_dir() -> PathBuf {
         let local = std::env::var_os("LOCALAPPDATA")
             .map(PathBuf::from)
             .unwrap_or_else(std::env::temp_dir);
-        local.join("BerryAIStudio")
+        local.join("DesignAI")
     } else {
         PathBuf::from(std::env::var_os("HOME").unwrap_or_default()).join(".berry-ai")
     }
